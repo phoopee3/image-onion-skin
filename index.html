@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Onion Skin Demo</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f8f9fa;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+        }
+
+        .demo-section {
+            background: white;
+            padding: 30px;
+            margin-bottom: 30px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .demo-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #495057;
+        }
+
+        .demo-description {
+            color: #6c757d;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        image-onion-skin {
+            margin: 20px 0;
+        }
+
+        .code-example {
+            background: #f1f3f4;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            margin-top: 20px;
+            overflow-x: auto;
+        }
+
+        .placeholder-images {
+            display: none;
+        }
+
+        .note {
+            background: #e3f2fd;
+            border: 1px solid #90caf9;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 20px;
+            color: #1565c0;
+        }
+    </style>
+</head>
+<body>
+    <h1>Image Onion Skin Component Demo</h1>
+    
+    <div class="demo-section">
+        <h2 class="demo-title">Basic Usage</h2>
+        <p class="demo-description">
+            Compare two images by overlaying one on top of the other. Use the opacity slider to reveal the bottom image.
+        </p>
+        
+        <image-onion-skin>
+            <img src="https://picsum.photos/400/300?random=1" alt="Bottom image - landscape">
+            <img src="https://picsum.photos/400/300?random=2" alt="Top image - overlay">
+        </image-onion-skin>
+
+        <div class="code-example">
+&lt;image-onion-skin&gt;
+  &lt;img src="image1.jpg" alt="Bottom image"&gt;
+  &lt;img src="image2.jpg" alt="Top image"&gt;
+&lt;/image-onion-skin&gt;
+        </div>
+    </div>
+
+    <div class="demo-section">
+        <h2 class="demo-title">Different Aspect Ratio</h2>
+        <p class="demo-description">
+            The component works with different image sizes and automatically handles scaling.
+        </p>
+        
+        <image-onion-skin>
+            <img src="https://picsum.photos/300/400?random=3" alt="Portrait bottom image">
+            <img src="https://picsum.photos/300/400?random=4" alt="Portrait top image">
+        </image-onion-skin>
+    </div>
+
+    <div class="demo-section">
+        <h2 class="demo-title">Larger Images</h2>
+        <p class="demo-description">
+            The component is responsive and scales appropriately for larger images.
+        </p>
+        
+        <image-onion-skin>
+            <img src="https://picsum.photos/600/400?random=5" alt="Large bottom image">
+            <img src="https://picsum.photos/600/400?random=6" alt="Large top image">
+        </image-onion-skin>
+    </div>
+
+    <div class="demo-section">
+        <h2 class="demo-title">How It Works</h2>
+        <p class="demo-description">
+            This web component creates an image comparison tool where:
+        </p>
+        <ul>
+            <li>The first <code>&lt;img&gt;</code> element becomes the bottom layer</li>
+            <li>The second <code>&lt;img&gt;</code> element becomes the top overlay</li>
+            <li>A slider controls the opacity of the top image (0-100%)</li>
+            <li>Images are automatically positioned and scaled to match</li>
+            <li>The component uses Shadow DOM for encapsulation</li>
+        </ul>
+
+        <div class="note">
+            <strong>Note:</strong> This demo uses random images from Picsum for demonstration. 
+        </div>
+    </div>
+
+    <!-- Load the web component -->
+    <script src="image-onion-skin.js"></script>
+</body>
+</html>
