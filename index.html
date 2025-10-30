@@ -52,6 +52,8 @@
             font-size: 14px;
             margin-top: 20px;
             overflow-x: auto;
+            white-space: pre-wrap;
+            line-height: 1.4;
         }
 
         .placeholder-images {
@@ -72,22 +74,82 @@
     <h1>Image Onion Skin Component Demo</h1>
     
     <div class="demo-section">
-        <h2 class="demo-title">Basic Usage</h2>
+        <h2 class="demo-title">Basic Usage - Two Images</h2>
         <p class="demo-description">
             Compare two images by overlaying one on top of the other. Use the opacity slider to reveal the bottom image.
         </p>
         
         <image-onion-skin>
-            <img src="https://picsum.photos/400/300?random=1" alt="Bottom image - landscape">
-            <img src="https://picsum.photos/400/300?random=2" alt="Top image - overlay">
+            <img src="image-01-1024x768.png" alt="Bottom image">
+            <img src="image-02-1024x768.png" alt="Top image">
         </image-onion-skin>
 
         <div class="code-example">
 &lt;image-onion-skin&gt;
-  &lt;img src="image1.jpg" alt="Bottom image"&gt;
-  &lt;img src="image2.jpg" alt="Top image"&gt;
+    &lt;img src="image1.jpg" alt="Bottom image"&gt;
+    &lt;img src="image2.jpg" alt="Top image"&gt;
 &lt;/image-onion-skin&gt;
         </div>
+    </div>
+
+    <div class="demo-section">
+        <h2 class="demo-title">Multiple Images - Three Layers</h2>
+        <p class="demo-description">
+            The component now supports multiple images! Each overlay image gets its own opacity slider. 
+            The first image is always the base layer, and each additional image is overlaid on top with individual controls.
+        </p>
+        
+        <image-onion-skin>
+            <img src="image-01-1024x768.png" alt="Base layer">
+            <img src="image-02-1024x768.png" alt="Second layer">
+            <img src="image-03-1024x768.png" alt="Third layer">
+        </image-onion-skin>
+
+        <div class="code-example">
+&lt;image-onion-skin&gt;
+    &lt;img src="base-image.jpg" alt="Base layer"&gt;
+    &lt;img src="overlay1.jpg" alt="Second layer"&gt;
+    &lt;img src="overlay2.jpg" alt="Third layer"&gt;
+&lt;/image-onion-skin&gt;
+        </div>
+    </div>
+
+    <div class="demo-section">
+        <h2 class="demo-title">Custom Layer Names</h2>
+        <p class="demo-description">
+            You can give your layers custom names using the <code>data-layer-name</code> attribute!
+            This is perfect for meaningful labels like "Before", "After", "Sketch", "Final", etc.
+        </p>
+    
+        <image-onion-skin>
+            <img src="image-01-1024x768.png" alt="Background">
+            <img src="image-02-1024x768.png" alt="Second round layer" data-layer-name="Second round">
+            <img src="image-03-1024x768.png" alt="Final layer" data-layer-name="Final">
+        </image-onion-skin>
+    
+        <div class="code-example">
+&lt;image-onion-skin&gt;
+    &lt;img src="background.jpg" alt="Background"&gt;
+    &lt;img src="sketch.jpg" data-layer-name="Sketch"&gt;
+    &lt;img src="colors.jpg" data-layer-name="Colors"&gt;
+    &lt;img src="final.jpg" data-layer-name="Final"&gt;
+&lt;/image-onion-skin&gt;
+        </div>
+    </div>
+
+    <div class="demo-section">
+        <h2 class="demo-title">Many Layers Example</h2>
+        <p class="demo-description">
+            You can add as many images as you want! Each one gets its own labeled slider control.
+        </p>
+        
+        <image-onion-skin>
+            <img src="https://picsum.photos/350/250?random=20" alt="Base layer">
+            <img src="https://picsum.photos/350/250?random=21" alt="Layer 2">
+            <img src="https://picsum.photos/350/250?random=22" alt="Layer 3">
+            <img src="https://picsum.photos/350/250?random=23" alt="Layer 4">
+            <img src="https://picsum.photos/350/250?random=24" alt="Layer 5">
+        </image-onion-skin>
     </div>
 
     <div class="demo-section">
@@ -117,14 +179,17 @@
     <div class="demo-section">
         <h2 class="demo-title">How It Works</h2>
         <p class="demo-description">
-            This web component creates an image comparison tool where:
+            This web component creates a multi-layer image comparison tool where:
         </p>
         <ul>
-            <li>The first <code>&lt;img&gt;</code> element becomes the bottom layer</li>
-            <li>The second <code>&lt;img&gt;</code> element becomes the top overlay</li>
-            <li>A slider controls the opacity of the top image (0-100%)</li>
-            <li>Images are automatically positioned and scaled to match</li>
-            <li>The component uses Shadow DOM for encapsulation</li>
+            <li>The first <code>&lt;img&gt;</code> element becomes the base layer (always visible)</li>
+            <li>Each additional <code>&lt;img&gt;</code> element becomes an overlay layer</li>
+            <li>Each overlay gets its own labeled slider to control opacity (0-100%)</li>
+            <li>Use <code>data-layer-name="Custom Name"</code> to give layers meaningful names</li>
+            <li>Images are automatically positioned with proper z-indexing</li>
+            <li>All images are scaled to match the base image dimensions</li>
+            <li>The component uses Shadow DOM for style encapsulation</li>
+            <li>Supports unlimited number of image layers</li>
         </ul>
 
         <div class="note">

@@ -34,6 +34,7 @@ class ImageOnionSkin extends HTMLElement {
                     display: block;
                     max-width: 100%;
                     height: auto;
+                    transition: opacity 0.1s ease;
                 }
 
                 ::slotted(img:first-child) {
@@ -41,12 +42,10 @@ class ImageOnionSkin extends HTMLElement {
                     z-index: 1;
                 }
 
-                ::slotted(img:nth-child(2)) {
+                ::slotted(img:not(:first-child)) {
                     position: absolute;
                     top: 0;
                     left: 0;
-                    z-index: 2;
-                    transition: opacity 0.1s ease;
                 }
 
                 .controls {
@@ -55,12 +54,14 @@ class ImageOnionSkin extends HTMLElement {
                     background: #f8f9fa;
                     border-radius: 8px;
                     border: 1px solid #e9ecef;
+                    display: grid;
+                    grid-template-columns: max-content 1fr auto;
+                    gap: 12px;
+                    align-items: center;
                 }
 
                 .slider-container {
-                    display: flex;
-                    align-items: center;
-                    gap: 12px;
+                    display: contents;
                 }
 
                 .slider-label {
@@ -68,11 +69,10 @@ class ImageOnionSkin extends HTMLElement {
                     font-size: 14px;
                     font-weight: 500;
                     color: #495057;
-                    min-width: 70px;
+                    white-space: nowrap;
                 }
 
                 .slider {
-                    flex: 1;
                     height: 6px;
                     border-radius: 3px;
                     background: #dee2e6;
@@ -139,18 +139,7 @@ class ImageOnionSkin extends HTMLElement {
             </div>
             
             <div class="controls">
-                <div class="slider-container">
-                    <label class="slider-label">Opacity:</label>
-                    <input 
-                        type="range" 
-                        class="slider" 
-                        min="0" 
-                        max="100" 
-                        value="50"
-                        aria-label="Adjust top image opacity"
-                    >
-                    <span class="opacity-value">50%</span>
-                </div>
+                <!-- Dynamic sliders will be inserted here -->
             </div>
         `;
 
@@ -158,15 +147,6 @@ class ImageOnionSkin extends HTMLElement {
     }
 
     setupEventListeners() {
-        const slider = this.shadowRoot.querySelector('.slider');
-        const opacityValue = this.shadowRoot.querySelector('.opacity-value');
-
-        slider.addEventListener('input', (e) => {
-            const opacity = e.target.value / 100;
-            this.setTopImageOpacity(opacity);
-            opacityValue.textContent = `${e.target.value}%`;
-        });
-
         // Listen for slotted content changes
         const slot = this.shadowRoot.querySelector('slot');
         slot.addEventListener('slotchange', () => {
@@ -175,17 +155,16 @@ class ImageOnionSkin extends HTMLElement {
     }
 
     connectedCallback() {
-        // Set initial opacity after component is connected
+        // Set initial setup after component is connected
         setTimeout(() => {
-            this.setTopImageOpacity(0.5);
             this.handleSlotChange();
         }, 0);
     }
 
-    setTopImageOpacity(opacity) {
+    setImageOpacity(imageIndex, opacity) {
         const images = this.querySelectorAll('img');
-        if (images.length >= 2) {
-            images[1].style.opacity = opacity;
+        if (images.length > imageIndex) {
+            images[imageIndex].style.opacity = opacity;
         }
     }
 
@@ -193,12 +172,7 @@ class ImageOnionSkin extends HTMLElement {
         const images = this.querySelectorAll('img');
         
         if (images.length < 2) {
-            this.showError('Please provide exactly two images');
-            return;
-        }
-
-        if (images.length > 2) {
-            this.showError('Please provide only two images');
+            this.showError('Please provide at least two images');
             return;
         }
 
@@ -209,21 +183,96 @@ class ImageOnionSkin extends HTMLElement {
     setupImages() {
         const images = this.querySelectorAll('img');
         
-        if (images.length === 2) {
-            const [bottomImage, topImage] = images;
+        if (images.length >= 2) {
+            // Wait for all images to load
+            Promise.all(Array.from(images).map(img => this.imageLoaded(img)))
+                .then(() => {
+                    this.setupImagePositions();
+                    this.createSliders();
+                    this.matchImageDimensions();
+                })
+                .catch(() => {
+                    this.showError('Failed to load one or more images');
+                });
+        }
+    }
+
+    setupImagePositions() {
+        const images = this.querySelectorAll('img');
+        
+        images.forEach((img, index) => {
+            if (index === 0) {
+                // First image is the base layer
+                img.style.position = 'relative';
+                img.style.zIndex = '1';
+            } else {
+                // Overlay images
+                img.style.position = 'absolute';
+                img.style.top = '0';
+                img.style.left = '0';
+                img.style.zIndex = (index + 1).toString();
+                img.style.opacity = '0.5'; // Default opacity
+            }
+        });
+    }
+
+    createSliders() {
+        const images = this.querySelectorAll('img');
+        const controlsContainer = this.shadowRoot.querySelector('.controls');
+        
+        // Clear existing sliders
+        controlsContainer.innerHTML = '';
+        
+        // Create a slider for each overlay image (skip the first base image)
+        for (let i = 1; i < images.length; i++) {
+            const currentImage = images[i];
             
-            // Ensure both images have loaded before setting up the overlay
-            Promise.all([
-                this.imageLoaded(bottomImage),
-                this.imageLoaded(topImage)
-            ]).then(() => {
-                // Set initial opacity for the top image
-                topImage.style.opacity = '0.5';
-                
-                // Match dimensions
-                this.matchImageDimensions();
-            }).catch(() => {
-                this.showError('Failed to load one or more images');
+            // Check for custom layer name in data attribute
+            const customName = currentImage.getAttribute('data-layer-name');
+            
+            // Determine label based on custom name or fallback to default logic
+            let labelText;
+            let ariaLabel;
+            
+            if (customName) {
+                labelText = `${customName}:`;
+                ariaLabel = `Adjust ${customName} opacity`;
+            } else if (images.length === 2) {
+                labelText = 'Opacity:';
+                ariaLabel = 'Adjust image opacity';
+            } else {
+                labelText = `Layer ${i + 1}:`;
+                ariaLabel = `Adjust layer ${i + 1} opacity`;
+            }
+            
+            // Create individual elements for the grid
+            const label = document.createElement('label');
+            label.className = 'slider-label';
+            label.textContent = labelText;
+            
+            const slider = document.createElement('input');
+            slider.type = 'range';
+            slider.className = 'slider';
+            slider.min = '0';
+            slider.max = '100';
+            slider.value = '50';
+            slider.dataset.imageIndex = i.toString();
+            slider.setAttribute('aria-label', ariaLabel);
+            
+            const opacityValue = document.createElement('span');
+            opacityValue.className = 'opacity-value';
+            opacityValue.textContent = '50%';
+            
+            // Append all three elements directly to the grid container
+            controlsContainer.appendChild(label);
+            controlsContainer.appendChild(slider);
+            controlsContainer.appendChild(opacityValue);
+            
+            slider.addEventListener('input', (e) => {
+                const imageIndex = parseInt(e.target.dataset.imageIndex);
+                const opacity = e.target.value / 100;
+                this.setImageOpacity(imageIndex, opacity);
+                opacityValue.textContent = `${e.target.value}%`;
             });
         }
     }
@@ -241,12 +290,16 @@ class ImageOnionSkin extends HTMLElement {
 
     matchImageDimensions() {
         const images = this.querySelectorAll('img');
-        if (images.length === 2) {
-            const [bottomImage, topImage] = images;
+        if (images.length >= 2) {
+            const baseImage = images[0];
+            const baseWidth = baseImage.offsetWidth;
+            const baseHeight = baseImage.offsetHeight;
             
-            // Make sure both images have the same dimensions
-            topImage.style.width = `${bottomImage.offsetWidth}px`;
-            topImage.style.height = `${bottomImage.offsetHeight}px`;
+            // Make sure all overlay images match the base image dimensions
+            for (let i = 1; i < images.length; i++) {
+                images[i].style.width = `${baseWidth}px`;
+                images[i].style.height = `${baseHeight}px`;
+            }
         }
     }
 
