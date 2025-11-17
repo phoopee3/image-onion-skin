@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Onion Skin Component Demo</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    
+    <!-- Custom styles -->
+    <style>
+        body {
+            background-color: #f8f9fa;
+            padding: 2rem 0;
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 4rem 0;
+            margin-bottom: 3rem;
+        }
+        
+        .component-card {
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            border: none;
+            border-radius: 15px;
+        }
+        
+        .card-header {
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            color: white;
+            border-radius: 15px 15px 0 0 !important;
+            border: none;
+        }
+        
+        image-onion-skin {
+            margin: 1rem 0;
+        }
+        
+        .code-block {
+            background-color: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 1rem;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <div class="hero-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center">
+                    <h1 class="display-4 fw-bold mb-3">Image Onion Skin Component</h1>
+                    <p class="lead mb-0">Compare multiple images with individual opacity controls using this powerful web component.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                
+                <!-- Component Demo Card -->
+                <div class="card component-card mb-4">
+                    <div class="card-header">
+                        <h3 class="card-title mb-0">
+                            <i class="bi bi-images"></i>
+                            Live Demo
+                        </h3>
+                    </div>
+                    <div class="card-body">
+                        <p class="card-text text-muted mb-3">
+                            Use the opacity slider below to compare the two sample images. 
+                            The first image serves as the base layer, while the second image overlays on top.
+                        </p>
+                        
+                        <!-- Image Onion Skin Component -->
+                        <div class="text-center">
+                            <image-onion-skin>
+                                <img src="image-01-1024x768.png" alt="Sample Image 1" class="img-fluid">
+                                <img src="image-02-1024x768.png" alt="Sample Image 2" class="img-fluid">
+                            </image-onion-skin>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Usage Card -->
+                <div class="card component-card mb-4">
+                    <div class="card-header">
+                        <h3 class="card-title mb-0">
+                            <i class="bi bi-code-slash"></i>
+                            Usage
+                        </h3>
+                    </div>
+                    <div class="card-body">
+                        <p class="card-text text-muted mb-3">
+                            Include the component script and use the custom element with your images:
+                        </p>
+                        
+                        <div class="code-block">
+&lt;!-- Include the component --&gt;
+&lt;script src="image-onion-skin.js"&gt;&lt;/script&gt;
+
+&lt;!-- Use the component --&gt;
+&lt;image-onion-skin&gt;
+  &lt;img src="image1.jpg" alt="Bottom image"&gt;
+  &lt;img src="image2.jpg" alt="Top overlay"&gt;
+&lt;/image-onion-skin&gt;
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Features Card -->
+                <div class="card component-card mb-4">
+                    <div class="card-header">
+                        <h3 class="card-title mb-0">
+                            <i class="bi bi-star"></i>
+                            Features
+                        </h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <ul class="list-unstyled">
+                                    <li class="mb-2">
+                                        <i class="bi bi-check-circle-fill text-success me-2"></i>
+                                        Multi-layer support
+                                    </li>
+                                    <li class="mb-2">
+                                        <i class="bi bi-check-circle-fill text-success me-2"></i>
+                                        Individual opacity controls
+                                    </li>
+                                    <li class="mb-2">
+                                        <i class="bi bi-check-circle-fill text-success me-2"></i>
+                                        Custom layer names
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <ul class="list-unstyled">
+                                    <li class="mb-2">
+                                        <i class="bi bi-check-circle-fill text-success me-2"></i>
+                                        Responsive design
+                                    </li>
+                                    <li class="mb-2">
+                                        <i class="bi bi-check-circle-fill text-success me-2"></i>
+                                        Shadow DOM encapsulation
+                                    </li>
+                                    <li class="mb-2">
+                                        <i class="bi bi-check-circle-fill text-success me-2"></i>
+                                        No dependencies
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="text-center py-4 mt-5">
+        <div class="container">
+            <p class="text-muted mb-0">
+                Built with ❤️ using Web Components API
+            </p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+    
+    <!-- Load the Image Onion Skin Component -->
+    <script src="image-onion-skin.js"></script>
+</body>
+</html>

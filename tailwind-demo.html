@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Onion Skin Component Demo</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'mono': ['Courier New', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Custom styles for component -->
+    <style>
+        image-onion-skin {
+            margin: 1rem 0;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    
+    <!-- Hero Section -->
+    <div class="bg-gradient-to-br from-indigo-500 via-purple-500 to-purple-600 text-white py-16 mb-12">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto text-center">
+                <h1 class="text-5xl md:text-6xl font-bold mb-6 leading-tight">
+                    Image Onion Skin Component
+                </h1>
+                <p class="text-xl md:text-2xl text-purple-100 leading-relaxed">
+                    Compare multiple images with individual opacity controls using this powerful web component.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container mx-auto px-4 max-w-4xl">
+        
+        <!-- Component Demo Card -->
+        <div class="bg-white rounded-2xl shadow-lg overflow-hidden mb-8">
+            <div class="bg-gradient-to-r from-indigo-500 to-purple-600 text-white px-6 py-4">
+                <h3 class="text-2xl font-bold flex items-center">
+                    <svg class="w-6 h-6 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                    </svg>
+                    Live Demo
+                </h3>
+            </div>
+            <div class="p-8">
+                <p class="text-gray-600 mb-6 text-lg">
+                    Use the opacity slider below to compare the two sample images. 
+                    The first image serves as the base layer, while the second image overlays on top.
+                </p>
+                
+                <!-- Image Onion Skin Component -->
+                <div class="flex justify-center">
+                    <image-onion-skin>
+                        <img src="image-01-1024x768.png" alt="Sample Image 1" class="max-w-full h-auto">
+                        <img src="image-02-1024x768.png" alt="Sample Image 2" class="max-w-full h-auto">
+                    </image-onion-skin>
+                </div>
+            </div>
+        </div>
+
+        <!-- Usage Card -->
+        <div class="bg-white rounded-2xl shadow-lg overflow-hidden mb-8">
+            <div class="bg-gradient-to-r from-indigo-500 to-purple-600 text-white px-6 py-4">
+                <h3 class="text-2xl font-bold flex items-center">
+                    <svg class="w-6 h-6 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+                    </svg>
+                    Usage
+                </h3>
+            </div>
+            <div class="p-8">
+                <p class="text-gray-600 mb-6 text-lg">
+                    Include the component script and use the custom element with your images:
+                </p>
+                
+                <div class="bg-gray-50 border border-gray-200 rounded-xl p-6 font-mono text-sm overflow-x-auto">
+                    <pre class="whitespace-pre-wrap text-gray-800"><code>&lt;!-- Include the component --&gt;
+&lt;script src="image-onion-skin.js"&gt;&lt;/script&gt;
+
+&lt;!-- Use the component --&gt;
+&lt;image-onion-skin&gt;
+  &lt;img src="image1.jpg" alt="Bottom image"&gt;
+  &lt;img src="image2.jpg" alt="Top overlay"&gt;
+&lt;/image-onion-skin&gt;</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <!-- Features Card -->
+        <div class="bg-white rounded-2xl shadow-lg overflow-hidden mb-8">
+            <div class="bg-gradient-to-r from-indigo-500 to-purple-600 text-white px-6 py-4">
+                <h3 class="text-2xl font-bold flex items-center">
+                    <svg class="w-6 h-6 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"></path>
+                    </svg>
+                    Features
+                </h3>
+            </div>
+            <div class="p-8">
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="space-y-4">
+                        <div class="flex items-center">
+                            <svg class="w-5 h-5 text-green-500 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span class="text-gray-700 font-medium">Multi-layer support</span>
+                        </div>
+                        <div class="flex items-center">
+                            <svg class="w-5 h-5 text-green-500 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span class="text-gray-700 font-medium">Individual opacity controls</span>
+                        </div>
+                        <div class="flex items-center">
+                            <svg class="w-5 h-5 text-green-500 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span class="text-gray-700 font-medium">Custom layer names</span>
+                        </div>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="flex items-center">
+                            <svg class="w-5 h-5 text-green-500 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span class="text-gray-700 font-medium">Responsive design</span>
+                        </div>
+                        <div class="flex items-center">
+                            <svg class="w-5 h-5 text-green-500 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span class="text-gray-700 font-medium">Shadow DOM encapsulation</span>
+                        </div>
+                        <div class="flex items-center">
+                            <svg class="w-5 h-5 text-green-500 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span class="text-gray-700 font-medium">No dependencies</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Advanced Examples Card -->
+        <div class="bg-white rounded-2xl shadow-lg overflow-hidden mb-8">
+            <div class="bg-gradient-to-r from-indigo-500 to-purple-600 text-white px-6 py-4">
+                <h3 class="text-2xl font-bold flex items-center">
+                    <svg class="w-6 h-6 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+                    </svg>
+                    Advanced Usage
+                </h3>
+            </div>
+            <div class="p-8">
+                <div class="space-y-6">
+                    <div>
+                        <h4 class="text-lg font-semibold text-gray-800 mb-3">Multiple Layers</h4>
+                        <div class="bg-gray-50 border border-gray-200 rounded-lg p-4 font-mono text-sm">
+                            <pre class="text-gray-800"><code>&lt;image-onion-skin&gt;
+  &lt;img src="base.jpg" alt="Base layer"&gt;
+  &lt;img src="layer2.jpg" alt="Layer 2"&gt;
+  &lt;img src="layer3.jpg" alt="Layer 3"&gt;
+&lt;/image-onion-skin&gt;</code></pre>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h4 class="text-lg font-semibold text-gray-800 mb-3">Custom Layer Names</h4>
+                        <div class="bg-gray-50 border border-gray-200 rounded-lg p-4 font-mono text-sm">
+                            <pre class="text-gray-800"><code>&lt;image-onion-skin&gt;
+  &lt;img src="sketch.jpg" data-layer-name="Sketch"&gt;
+  &lt;img src="colors.jpg" data-layer-name="Colors"&gt;
+  &lt;img src="final.jpg" data-layer-name="Final"&gt;
+&lt;/image-onion-skin&gt;</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="text-center py-8 mt-12 border-t border-gray-200">
+        <div class="container mx-auto px-4">
+            <p class="text-gray-500 text-lg">
+                Built with <span class="text-red-500">❤️</span> using Web Components API
+            </p>
+        </div>
+    </footer>
+
+    <!-- Load the Image Onion Skin Component -->
+    <script src="image-onion-skin.js"></script>
+</body>
+</html>
